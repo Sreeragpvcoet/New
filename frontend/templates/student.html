@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Hall - ExamNav</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>ExamNav</span>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/student" class="nav-link active">Find Hall</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page active">
+        <div class="page-container" style="margin-top: 100px;">
+            <div class="search-wrapper">
+                <div class="search-header">
+                    <h2 class="page-title">Find Your Exam Hall</h2>
+                    <p class="page-subtitle">Enter your details to locate your examination venue</p>
+                </div>
+
+                <div class="search-content">
+                    {% if error %}
+                    <div
+                        style="background-color: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; text-align: center;">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    <div class="search-form-container">
+                        <form class="search-form" action="/search" method="POST">
+                            <div class="form-group">
+                                <label for="registerNumber">Register Number</label>
+                                <input type="text" name="reg_no" id="registerNumber" placeholder="e.g., 21CS001"
+                                    required>
+                                <small class="form-help">Format: YearDeptNumber (e.g., 21CS001)</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <span>Find Exam Hall</span>
+                            </button>
+                        </form>
+                        <div class="search-tips" style="margin-top: 20px;">
+                            <h4>Quick Tips</h4>
+                            <ul>
+                                <li>Register numbers are case-sensitive</li>
+                                <li>Carry your hall ticket and ID card</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Hall Navigator - Find Your Exam Location</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&family=Libre+Baskerville:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="4" width="24" height="24" rx="4" fill="currentColor" opacity="0.1" />
+                    <path d="M12 10L20 16L12 22V10Z" fill="currentColor" />
+                </svg>
+                <span>ExamNav</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" data-page="landing" class="nav-link active">Home</a>
+                <a href="#" data-page="search" class="nav-link">Find Hall</a>
+                <a href="#" data-page="map" class="nav-link">Campus Map</a>
+                <a href="#" data-page="about" class="nav-link">About</a>
+                <a href="#" data-page="contact" class="nav-link">Contact</a>
+            </div>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <section class="page active" id="landing">
+        <div class="landing-hero">
+            <div class="hero-background">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="gradient-orb orb-3"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Navigate Your</span>
+                    <span class="title-line highlight">Exam Journey</span>
+                </h1>
+                <p class="hero-subtitle">Find your exam hall, room, and seat in seconds. No more confusion, no more
+                    stress.</p>
+
+
+                <div class="role-selection">
+                    <div class="role-card" onclick="window.location.href='/student'" style="cursor: pointer;">
+                        <div class="role-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2" />
+                                <path d="M12 36C12 30.48 17.37 26 24 26C30.63 26 36 30.48 36 36" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>I'm a Student</h3>
+                        <p>Find your exam hall location</p>
+                        <div class="card-arrow">→</div>
+                    </div>
+
+                    <div class="role-card" onclick="window.location.href='/admin_login'" style="cursor: pointer;">
+                        <div class="role-icon">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <rect x="12" y="14" width="24" height="20" rx="2" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M18 14V11C18 9.89543 18.8954 9 20 9H28C29.1046 9 30 9.89543 30 11V14"
+                                    stroke="currentColor" stroke-width="2" />
+                                <line x1="18" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <line x1="18" y1="28" x2="26" y2="28" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>I'm an Admin</h3>
+                        <p>Manage exam hall assignments</p>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Students Helped</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Exam Halls</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Page -->
+
+
+    <!-- Map Page -->
+    <section class="page" id="map">
+        <div class="page-container">
+            <div class="map-header">
+                <h2 class="page-title">Campus Map</h2>
+                <p class="page-subtitle">Interactive floor layout of examination blocks</p>
+            </div>
+
+            <div class="map-controls">
+                <button class="map-btn active" data-block="A">Block A</button>
+                <button class="map-btn" data-block="B">Block B</button>
+                <button class="map-btn" data-block="C">Block C</button>
+            </div>
+
+            <div class="map-container">
+                <!-- Block A Map -->
+                <div class="floor-map active" id="mapBlockA">
+                    <div class="floor-header">
+                        <h3>Block A - Ground Floor</h3>
+                        <span class="floor-badge">Main Block</span>
+                    </div>
+                    <div class="floor-layout">
+                        <div class="room-grid">
+                            <div class="room" data-room="A101">
+                                <div class="room-number">A101</div>
+                                <div class="room-capacity">50 seats</div>
+                            </div>
+                            <div class="room" data-room="A102">
+                                <div class="room-number">A102</div>
+                                <div class="room-capacity">50 seats</div>
+                            </div>
+                            <div class="hallway">Corridor</div>
+                            <div class="room" data-room="A103">
+                                <div class="room-number">A103</div>
+                                <div class="room-capacity">60 seats</div>
+                            </div>
+                            <div class="room" data-room="A104">
+                                <div class="room-number">A104</div>
+                                <div class="room-capacity">60 seats</div>
+                            </div>
+                        </div>
+                        <div class="floor-facilities">
+                            <div class="facility">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M10 2L12 8H18L13 12L15 18L10 14L5 18L7 12L2 8H8L10 2Z"
+                                        stroke="currentColor" stroke-width="1.5" />
+                                </svg>
+                                <span>Entrance</span>
+                            </div>
+                            <div class="facility">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <rect x="4" y="4" width="12" height="12" rx="2" stroke="currentColor"
+                                        stroke-width="1.5" />
+                                    <path d="M8 2V4M12 2V4M4 8H16" stroke="currentColor" stroke-width="1.5" />
+                                </svg>
+                                <span>Restrooms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block B Map -->
+                <div class="floor-map" id="mapBlockB">
+                    <div class="floor-header">
+                        <h3>Block B - First Floor</h3>
+                        <span class="floor-badge">Science Block</span>
+                    </div>
+                    <div class="floor-layout">
+                        <div class="room-grid">
+                            <div class="room" data-room="B201">
+                                <div class="room-number">B201</div>
+                                <div class="room-capacity">40 seats</div>
+                            </div>
+                            <div class="room" data-room="B202">
+                                <div class="room-number">B202</div>
+                                <div class="room-capacity">40 seats</div>
+                            </div>
+                            <div class="hallway">Corridor</div>
+                            <div class="room" data-room="B203">
+                                <div class="room-number">B203</div>
+                                <div class="room-capacity">45 seats</div>
+                            </div>
+                            <div class="room" data-room="B204">
+                                <div class="room-number">B204</div>
+                                <div class="room-capacity">45 seats</div>
+                            </div>
+                        </div>
+                        <div class="floor-facilities">
+                            <div class="facility">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M3 10L10 3L17 10M5 8V17H15V8" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <span>Stairs</span>
+                            </div>
+                            <div class="facility">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <rect x="6" y="2" width="8" height="16" rx="1" stroke="currentColor"
+                                        stroke-width="1.5" />
+                                    <line x1="10" y1="6" x2="10" y2="14" stroke="currentColor" stroke-width="1.5" />
+                                </svg>
+                                <span>Lift</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Block C Map -->
+                <div class="floor-map" id="mapBlockC">
+                    <div class="floor-header">
+                        <h3>Block C - Second Floor</h3>
+                        <span class="floor-badge">Library Block</span>
+                    </div>
+                    <div class="floor-layout">
+                        <div class="room-grid">
+                            <div class="room" data-room="C301">
+                                <div class="room-number">C301</div>
+                                <div class="room-capacity">35 seats</div>
+                            </div>
+                            <div class="room" data-room="C302">
+                                <div class="room-number">C302</div>
+                                <div class="room-capacity">35 seats</div>
+                            </div>
+                            <div class="hallway">Corridor</div>
+                            <div class="room" data-room="C303">
+                                <div class="room-number">C303</div>
+                                <div class="room-capacity">40 seats</div>
+                            </div>
+                            <div class="room large-room" data-room="C304">
+                                <div class="room-number">C304</div>
+                                <div class="room-capacity">80 seats</div>
+                                <div class="room-note">Large Hall</div>
+                            </div>
+                        </div>
+                        <div class="floor-facilities">
+                            <div class="facility">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M3 10L10 3L17 10M5 8V17H15V8" stroke="currentColor" stroke-width="1.5"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <span>Stairs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-legend">
+                <h4>Legend</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--accent);"></div>
+                        <span>Selected Room</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--surface);"></div>
+                        <span>Exam Room</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: var(--muted);"></div>
+                        <span>Corridor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section class="page" id="about">
+        <div class="page-container">
+            <div class="about-content">
+                <div class="about-header">
+                    <h2 class="page-title">About ExamNav</h2>
+                    <p class="page-subtitle">Simplifying exam navigation for students</p>
+                </div>
+
+                <div class="about-sections">
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2" />
+                                <path d="M20 12V20L26 26" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <h3>Problem Statement</h3>
+                        <p>During examination periods, students often face confusion and stress trying to locate their
+                            assigned exam halls, especially in large campus environments. Traditional methods like
+                            notice boards and printed lists are inefficient and time-consuming.</p>
+                        <ul class="feature-list">
+                            <li>Students wander around campus looking for halls</li>
+                            <li>Last-minute confusion causes exam delays</li>
+                            <li>Notice boards get crowded during peak times</li>
+                            <li>Lack of clear navigation directions</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path d="M20 4L4 12L20 20L36 12L20 4Z" stroke="currentColor" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M4 20L20 28L36 20" stroke="currentColor" stroke-width="2"
+                                    stroke-linejoin="round" />
+                                <path d="M4 28L20 36L36 28" stroke="currentColor" stroke-width="2"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <h3>Objectives</h3>
+                        <p>The Exam Hall Navigation System aims to provide a digital solution that helps students
+                            quickly and accurately find their examination venues.</p>
+                        <ul class="feature-list">
+                            <li>Provide instant exam hall information via register number</li>
+                            <li>Display clear navigation directions to the hall</li>
+                            <li>Reduce exam-day stress and confusion</li>
+                            <li>Offer visual floor maps for better understanding</li>
+                            <li>Enable mobile-friendly access anytime, anywhere</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <rect x="8" y="8" width="24" height="24" rx="4" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M16 8V4M24 8V4M8 16H32" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                                <circle cx="16" cy="24" r="2" fill="currentColor" />
+                                <circle cx="24" cy="24" r="2" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <h3>Scope</h3>
+                        <p>This web-based system covers the essential features needed for exam hall navigation within a
+                            college campus environment.</p>
+                        <ul class="feature-list">
+                            <li><strong>Search Functionality:</strong> Find halls by register number and exam</li>
+                            <li><strong>Location Details:</strong> Block, floor, room, and seat information</li>
+                            <li><strong>Visual Maps:</strong> Interactive floor layouts with room highlighting</li>
+                            <li><strong>Responsive Design:</strong> Optimized for desktop and mobile devices</li>
+                            <li><strong>Future Scope:</strong> QR code integration, real-time updates, multi-language
+                                support</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <h3>Technology Stack</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript</span>
+                        <span class="tech-badge">Responsive Design</span>
+                        <span class="tech-badge">Local Storage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section class="page" id="contact">
+        <div class="page-container">
+            <div class="contact-wrapper">
+                <div class="contact-header">
+                    <h2 class="page-title">Get in Touch</h2>
+                    <p class="page-subtitle">Have questions or feedback? We'd love to hear from you</p>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactName">Full Name</label>
+                                    <input type="text" id="contactName" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Email Address</label>
+                                    <input type="email" id="contactEmail" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <select id="contactSubject" required>
+                                    <option value="">Select a topic</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="technical">Technical Support</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="bug">Report a Bug</option>
+                                    <option value="feature">Feature Request</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" rows="6" placeholder="Type your message here..."
+                                    required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <span>Send Message</span>
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M21 10C21 17 12 23 12 23C12 23 3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z"
+                                        stroke="currentColor" stroke-width="2" />
+                                    <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <h4>Visit Us</h4>
+                            <p>College Campus<br>Main Building, Room 101<br>City, State 123456</p>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M3 8L10.89 13.26C11.567 13.672 12.433 13.672 13.11 13.26L21 8M5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19Z"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h4>Email Us</h4>
+                            <p>support@examnav.edu<br>admin@examnav.edu</p>
+                        </div>
+
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z"
+                                        stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h4>Call Us</h4>
+                            <p>+91 1234567890<br>Mon-Fri, 9AM-5PM</p>
+                        </div>
+
+                        <div class="social-links">
+                            <h4>Follow Us</h4>
+                            <div class="social-icons">
+                                <a href="#" class="social-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path
+                                            d="M20 10C20 4.477 15.523 0 10 0S0 4.477 0 10c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V10h2.54V7.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V10h2.773l-.443 2.89h-2.33v6.988C16.343 19.128 20 14.991 20 10z" />
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path
+                                            d="M19.555 4.653c-.716.318-1.485.533-2.293.63a4.003 4.003 0 001.755-2.208 8.005 8.005 0 01-2.538.97 4.002 4.002 0 00-6.815 3.65A11.358 11.358 0 011.39 3.27a4.002 4.002 0 001.238 5.337 3.99 3.99 0 01-1.813-.5v.05a4.002 4.002 0 003.208 3.92 4.02 4.02 0 01-1.806.069 4.003 4.003 0 003.738 2.777A8.027 8.027 0 010 16.659 11.328 11.328 0 006.145 18.5c7.373 0 11.407-6.108 11.407-11.407 0-.173-.004-.346-.011-.518A8.144 8.144 0 0020 4.285a8.035 8.035 0 01-2.315.635z" />
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-icon">
+                                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                        <path
+                                            d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0110 4.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.163 20 14.418 20 10c0-5.523-4.477-10-10-10z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" />
+                    <path d="M16 24L21 29L32 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+            </div>
+            <h3>Message Sent Successfully!</h3>
+            <p>Thank you for contacting us. We'll get back to you soon.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon error">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="3" />
+                    <path d="M18 18L30 30M30 18L18 30" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                </svg>
+            </div>
+            <h3>Student Not Found</h3>
+            <p id="errorMessage">Please check your register number and try again.</p>
+            <button class="btn btn-primary" onclick="closeModal()">Try Again</button>
+        </div>
+    </div>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
